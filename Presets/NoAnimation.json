@@ -57,7 +57,7 @@
         },
         {
             "Name": "TaskbarAnimations",
-            "Enabled": true
+            "Enabled": false
         },
         {
             "Name": "TaskbarThumbnailCache",

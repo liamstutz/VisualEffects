@@ -260,6 +260,12 @@ Describe 'Get-VisualEffectPreset' {
         $_.Count | Should -BeGreaterOrEqual 2
     }
 
+    It 'Disables taskbar animations in the NoAnimation preset' {
+        $settings = (Get-VisualEffectPreset -Name NoAnimation).Settings
+        $taskbar = $settings | Where-Object Name -EQ 'TaskbarAnimations'
+        $taskbar.Enabled | Should -BeFalse
+    }
+
     Context 'Preset <_.Name>' -ForEach $presets {
         It 'Has a <Attribute> property' -ForEach @(
                 @{Attribute = 'Name'; Value = $_.Name}
